@@ -39,7 +39,6 @@ It should include:
 
 ### Axis 1 — The people
 
-**Question for the sponsor:**  
 *Who struggles most to find the knowledge they need?*
 
 **Main 2026 columns:**
@@ -55,12 +54,11 @@ It should include:
 - Individual contributor vs manager
 - France vs elsewhere
 
-**Purpose of the section:**  
+**Purpose:**  
 Identify which respondent profiles report the greatest difficulties finding the knowledge they need, and compare these difficulties across professional and geographical groups.
 
 ### Axis 2 — The sources
 
-**Question for the sponsor:**  
 *Where does work knowledge come from today, and which sources do people trust?*
 
 **Main 2026 columns:**
@@ -77,12 +75,11 @@ Identify which respondent profiles report the greatest difficulties finding the 
 - Pick a source.
 - Switch between accuracy, recency and traceability ratings.
 
-**Purpose of the section:**  
+**Purpose:**  
 Explore where respondents obtain work-related knowledge and compare how they evaluate the reliability and usefulness of different sources.
 
 ### Axis 3 — AI as a source
-
-**Question for the sponsor:**  
+  
 *Can AI be trusted as a knowledge source, and what do people check before using its answers?*
 
 **Main 2026 columns:**
@@ -97,12 +94,11 @@ Explore where respondents obtain work-related knowledge and compare how they eva
 - Type of AI tool used.
 - Experience.
 
-**Purpose of the section:**  
+**Purpose:**  
 Understand how respondents use AI as a source of knowledge, how much they trust its answers and what they do to verify those answers before using them.
 
 ### Axis 4 — The organisation
-
-**Question for the sponsor:**  
+ 
 *How do employers equip, govern and pay for AI, and who controls what the AI sees and remembers?*
 
 **Main 2026 columns:**
@@ -119,12 +115,11 @@ Understand how respondents use AI as a source of knowledge, how much they trust 
 - Budget trend.
 - Whether the respondent's organisation is buying tools (`PurchasePower`).
 
-**Purpose of the section:**  
+**Purpose:**  
 Analyse how organisations equip themselves for AI, how they manage and govern its use, and how purchasing decisions and control over information are distributed.
 
 ### Axis 5 — The work itself
 
-**Question for the sponsor:**  
 *Is work actually better? Satisfaction, ease, and which tasks AI helps with.*
 
 **Main 2026 columns:**
@@ -139,7 +134,7 @@ Analyse how organisations equip themselves for AI, how they manage and govern it
 - Pick a task (design, implementation, review, etc.).
 - AI users vs non-users.
 
-**Purpose of the section:**  
+**Purpose:**  
 Evaluate whether respondents feel their work is better, easier or more satisfying, and identify the tasks for which AI is perceived as helpful.
 
 ---
@@ -199,8 +194,6 @@ project/
 | `charts.py` | Reusable chart functions and consistent chart formatting |
 | `analysis/` | Analysis logic specific to each axis |
 | `tests/` | Tests for data loading and shared calculations |
-
-The analysis files should not depend on Streamlit. They should return prepared data or results that the interface can display.
 
 ---
 
