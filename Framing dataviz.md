@@ -42,7 +42,6 @@ Under each figure we write who, which year and the n of that question. The n cha
 ## 4. The five axes
 
 Axis | Question for the sponsor | Filters | Owner |
-|---|---|---|---|---|
 | 1 | The people | Who has the most trouble finding the knowledge they need? | role, experience, company size, industry, individual contributor or manager, World / France | Sirine |
 | 2 | The sources | Where does work knowledge come from and which sources do people trust? | choose a source, switch between accurate / recent / traceable | Matthieu |
 | 3 | AI as a source | Can we trust AI as a source and what do people check before using an answer? | heavy or light AI users, type of AI tool, experience | Mathis |
