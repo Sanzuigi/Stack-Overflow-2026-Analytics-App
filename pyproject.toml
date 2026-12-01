@@ -1,0 +1,21 @@
+[project]
+name = "so-knowledge-app"
+version = "1.0.0"
+description = "Streamlit app on the Stack Overflow Developer Survey 2026: knowledge and context at work in the AI era, for the DINUM."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.50",
+    "pandas>=2.2",
+    "plotly>=5.24",
+]
+
+[dependency-groups]
+# installed by default with "uv sync": tests
+dev = ["pytest>=8.0"]
+# only for the takeover notebook: uv sync --group notebook
+notebook = ["ipykernel>=6.29", "matplotlib>=3.9"]
+
+[tool.uv]
+# this is an app, not a library to install
+package = false
