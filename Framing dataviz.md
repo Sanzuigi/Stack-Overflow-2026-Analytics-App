@@ -42,7 +42,7 @@ Under each figure we write who, which year and the n of that question. The n cha
 ## 4. The five axes
 <img width="1231" height="137" alt="image" src="https://github.com/user-attachments/assets/827fd266-3b5b-4e07-ae64-cac12f26f50b" />
 
-The columns used by each axis are listed in `docs/decisions.md`.
+The columns used by each axis are listed in docs/decisions.md.
 What we found in the takeover and what it changes:
 - Axis 3: almost only AI users answered AITrust, AIComplex and AIWorkNext. So here we compare heavy users with light users, not users with non-users. Disruption was seen by both groups.
 - Axis 5: AI Impact_is only for AI users. We can compare users and non-users on JobSat, JobEase and JobDifficulty, but we still need to check it for each one.
