@@ -40,13 +40,7 @@ Under each figure we write who, which year and the n of that question. The n cha
 ## 4. The five axes
 
 ## 4. The five axes
-
-Axis | Question for the sponsor | Filters | Owner |
-| 1 | The people | Who has the most trouble finding the knowledge they need? | role, experience, company size, industry, individual contributor or manager, World / France | Sirine |
-| 2 | The sources | Where does work knowledge come from and which sources do people trust? | choose a source, switch between accurate / recent / traceable | Matthieu |
-| 3 | AI as a source | Can we trust AI as a source and what do people check before using an answer? | heavy or light AI users, type of AI tool, experience | Mathis |
-| 4 | The organisation | How do companies give, control and pay for AI? Who decides what the AI sees? | company size, industry, budget trend | Roy |
-| 5 | The work itself | Is work really better with AI? Satisfaction, how easy it is, and which tasks AI helps | choose a task, AI users or non-users | Tanguy |
+<img width="1231" height="137" alt="image" src="https://github.com/user-attachments/assets/827fd266-3b5b-4e07-ae64-cac12f26f50b" />
 
 The columns used by each axis are listed in `docs/decisions.md`.
 What we found in the takeover and what it changes:
