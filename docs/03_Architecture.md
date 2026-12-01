@@ -298,3 +298,63 @@ The project should be developed collaboratively using a shared core and five axi
 5. **Final review:** verify that the five sponsor questions are answered clearly and that all displayed results are correctly contextualised.
 
 This organisation allows each member to work independently while keeping the final application consistent.
+
+# Step 4: Common core
+
+This is the part of the app we all build on: loading the data, cleaning it, the population rules, the shared functions and the main dashboard. It follows the architecture of docs/03_Architecture.md, with one folder added (ui/), explained below.
+
+## Files and functions
+
+| File | What it does | Main functions |
+|---|---|---|
+| src/config.py | Everything that may change in one place: thresholds, experience groups, the columns the app reads, the message and the definitions of the four dashboard numbers. The reasons are in docs/decisions.md. | wanted_columns, is_wanted, KPIS |
+| src/data_loader.py | Downloads the survey files once into data/raw/2026/ and reads only the columns listed in config.py. Refuses the file if GitHub sends the small Git LFS pointer instead of the data. | ensure_file, load_survey, load_schema |
+| src/data_cleaning.py | Fixes impossible numbers and adds the columns every page uses: ai_user, experience, in_france. Answer texts are never changed. | prepare, clean_numeric, ai_user_flag |
+| src/filters.py | The global filters (World/France, role, experience, company size), how to apply them and how to describe them in a caption. | GlobalFilters, apply_filters, describe, filter_options |
+| src/metrics.py | Shares and medians with their base, exact matching of multi-select answers, the rule that hides small groups, the population caption. | option_shares, share_of, median_of, has_option, caption |
+| src/charts.py | Plotly charts with the same look everywhere. Each chart prints its population caption under it. | bar_shares, grouped_bars, add_caption |
+| analysis/dashboard.py | The four numbers of the main dashboard, the "where people look" chart and the test of our message. | kpi_values, where_people_look, message_check |
+| ui/common.py | The only shared file with Streamlit in it: cached data, sidebar filters kept between pages, tiles and footer. | get_data, sidebar_filters, kpi_tile, who, axis_placeholder |
+| app.py | The main dashboard page. | |
+| pages/1_The_people.py to pages/5_The_work_itself.py | One page per axis. For now they are placeholders, each member replaces theirs on their axis branch. | |
+| tests/ | Tests of the loader and of the shared rules, on small fake data. | |
+
+We added ui/ because the architecture asks to keep the analysis separate from the interface. With it, src/ and analysis/ never import Streamlit, so they can be used in a notebook or tested without the app.
+
+## Data flow
+
+1. Download: ensure_file gets survey_results_public.csv from media.githubusercontent.com (the raw link of GitHub only gives a pointer) and saves it in data/raw/2026/. If the file is already there, nothing is downloaded.
+2. Load: load_survey reads the csv into a DataFrame (30,903 rows), keeping only the columns listed in src/config.py (about 100 of 212). In a notebook, load_survey(all_columns=True) reads everything.
+3. Clean: prepare caps YearsCode and WorkExp at 60, removes impossible values of ToolCount (over 200), AIToolCount (over 50) and KnowledgeA (over 168 hours), and adds ai_user, experience and in_france.
+4. Filter: sidebar_filters draws the global filters and apply_filters keeps the matching respondents.
+5. Analyse: the functions of src/metrics.py compute each share on the people who answered the question, inside the filtered population.
+6. Show: src/charts.py makes the figure, with the caption who / year / n under it, and the page displays it.
+
+## Rules every axis must follow
+
+- The base of a question is the people who answered it. A blank cell is never "none".
+- Multi-select answers are split on ; and matched exactly (has_option, option_shares), never as a substring.
+- A share based on fewer than 50 respondents is hidden (MIN_N in src/metrics.py).
+- Every figure shows who, the year and n, with caption() and the who() helper of ui/common.py.
+- An AI user is someone who answered AISelect and did not choose "I don't use AI tools" (ai_user column).
+
+## Cache
+
+get_data() in ui/common.py has @st.cache_data. The download, the reading of the csv and the cleaning are done once, then every page and every reader gets the same cleaned DataFrame from memory. Changing a filter only re-runs the filtering and the calculations, which are fast on 30,903 rows.
+
+The cache is emptied when the code of get_data changes or when the app restarts. To force a new download, delete data/raw/2026/.
+
+## Session state
+
+The global filters are kept in st.session_state under gf_scope, gf_roles, gf_experience and gf_org_sizes. Streamlit forgets the value of a widget when the reader changes page, so each widget has its own key (_w_scope, ...) that is refilled from the saved gf_ value when the page loads. That way a reader who picks France on the dashboard still has France on every axis page. The "Reset filters" button puts the defaults back.
+
+The data itself is never put in session state; it stays in the cache.
+
+## How to build an axis on top of this
+
+1. Create the branch axis-X from main.
+2. Add the columns of your axis to your list in AXIS_COLUMNS (src/config.py), otherwise they are not read. Write any choice you make on the data in docs/decisions.md.
+3. Write the calculations in analysis/<your_axis>.py, using src/metrics.py (no Streamlit in this file).
+4. Replace the placeholder in pages/X_....py: call get_data() and sidebar_filters(), add the filters of your axis in the sidebar, then draw your charts with src/charts.py and a caption on each.
+5. Add tests for your calculations in tests/.
+
