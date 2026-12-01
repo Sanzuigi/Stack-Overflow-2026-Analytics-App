@@ -102,11 +102,11 @@ Understand how respondents use AI as a source of knowledge, how much they trust 
 *How do employers equip, govern and pay for AI, and who controls what the AI sees and remembers?*
 
 **Main 2026 columns:**
-- `AITUse` — 13,167 responses
-- `AITrv` — 12,637 responses
-- `AIAidopt` — 12,637 responses
+- `AIUse` — 13,167 responses
+- `AITry` — 12,637 responses
+- `AIAdopt` — 11,462 responses
 - `TechBudget` — 20,915 responses
-- `KnowledgeTrust` — 13,243 responses
+- `KnowAgentTrust` — 13,243 responses
 - `AIRetain` — 12,825 responses
 
 **Filters available to the reader:**
