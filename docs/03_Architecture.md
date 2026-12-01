@@ -146,7 +146,11 @@ The code should be organised to separate data management, shared analysis logic 
 ```text
 project/
 │
-├── app.py
+├── app.py                  main dashboard and entry point
+├── requirements.txt
+├── pytest.ini
+├── README.md
+├── .gitignore
 │
 ├── pages/
 │   ├── 1_The_people.py
@@ -155,45 +159,56 @@ project/
 │   ├── 4_The_organisation.py
 │   └── 5_The_work_itself.py
 │
-├── data/
-│   └── (downloaded data, not committed to Git)
-│
-├── src/
+├── src/                    common core, no Streamlit
+│   ├── __init__.py
+│   ├── config.py
 │   ├── data_loader.py
 │   ├── data_cleaning.py
 │   ├── filters.py
 │   ├── metrics.py
 │   └── charts.py
 │
+├── ui/
+│   ├── __init__.py
+│   └── common.py           the only shared file with Streamlit
+│
 ├── analysis/
-│   ├── people.py
-│   ├── sources.py
-│   ├── ai_as_a_source.py
-│   ├── organisation.py
-│   └── work_itself.py
+│   ├── __init__.py
+│   ├── dashboard.py
+│   └── (one file per axis, added with each axis branch)
 │
 ├── tests/
 │   ├── test_data_loader.py
 │   └── test_metrics.py
 │
-├── requirements.txt
-├── README.md
-└── .gitignore
+├── docs/
+│   ├── 01_Takeover.md
+│   ├── 02_framing.md
+│   ├── 03_Architecture.md
+│   └── decisions.md
+│
+├── notebooks/
+│   └── 01_takeover_2026.ipynb
+│
+└── data/ 
 ```
 
 ### Responsibilities of the main files
 
 | File | Responsibility |
 |---|---|
-| `app.py` | Main dashboard and application entry point |
-| `pages/` | Streamlit pages for the five validated axes |
-| `data_loader.py` | Download and load the survey dataset |
-| `data_cleaning.py` | Prepare columns and handle missing values |
-| `filters.py` | Shared filtering functions |
-| `metrics.py` | Shared calculations and respondent counts |
-| `charts.py` | Reusable chart functions and consistent chart formatting |
-| `analysis/` | Analysis logic specific to each axis |
-| `tests/` | Tests for data loading and shared calculations |
+| app.py | Main dashboard and application entry point |
+| pages/ | One Streamlit page per axis |
+| src/config.py | Thresholds, columns read, experience groups, message and the four dashboard numbers |
+| src/data_loader.py | Download and load the survey dataset |
+| src/data_cleaning.py | Fix impossible values, add the AI user flag, experience groups and France flag |
+| src/filters.py | Shared filtering functions |
+| src/metrics.py | Shared calculations, respondent counts and captions |
+| src/charts.py | Reusable chart functions and consistent chart formatting |
+| ui/common.py | Cached data, sidebar filters kept between pages, tiles and footer |
+| analysis/dashboard.py | Calculations of the main dashboard |
+| analysis/ | One file per axis for the analysis logic, added with each axis branch |
+| tests/ | Tests for data loading and shared calculations |
 
 ---
 
